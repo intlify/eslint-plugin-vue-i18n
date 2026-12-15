@@ -38,7 +38,7 @@ export interface RuleContext {
       cwd?: string // for test
     }
   }
-  parserPath: string
+  parserPath?: string
 
   report(descriptor: ReportDescriptor): void
   getCwd?: () => string
@@ -46,17 +46,18 @@ export interface RuleContext {
 
 interface ReportDescriptorOptionsBase {
   data?: { [key: string]: string }
-
-  fix?:
-    | null
-    | ((fixer: RuleFixer) => null | Fix | IterableIterator<Fix> | Fix[])
 }
+
+type ReportFixer = (
+  fixer: RuleFixer
+) => null | Fix | IterableIterator<Fix> | Fix[]
 
 type SuggestionDescriptorMessage = { desc: string } | { messageId: string }
 export type SuggestionReportDescriptor = SuggestionDescriptorMessage &
-  ReportDescriptorOptionsBase
+  ReportDescriptorOptionsBase & { fix: ReportFixer }
 
 interface ReportDescriptorOptions extends ReportDescriptorOptionsBase {
+  fix?: ReportFixer | null
   suggest?: SuggestionReportDescriptor[] | null
 }
 
