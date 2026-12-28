@@ -90,9 +90,7 @@ function create(context: RuleContext): RuleListener {
     }: {
       buildFixer: (
         node: N
-      ) =>
-        | null
-        | ((fixer: RuleFixer) => null | Fix | Fix[] | IterableIterator<Fix>)
+      ) => (fixer: RuleFixer) => null | Fix | Fix[] | IterableIterator<Fix>
       buildAllFixer: (
         node: N[]
       ) => (fixer: RuleFixer) => null | Fix | Fix[] | IterableIterator<Fix>

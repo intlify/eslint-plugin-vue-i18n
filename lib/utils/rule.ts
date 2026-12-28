@@ -1,3 +1,4 @@
+import type { Rule } from 'eslint'
 import type { RuleModule, RuleListener } from '../types'
 import type { AST as JSONAST } from 'jsonc-eslint-parser'
 import type { AST as YAMLAST } from 'yaml-eslint-parser'
@@ -12,7 +13,11 @@ export type VerifyMessage = (
 ) => void
 
 export function createRule(module: RuleModule) {
-  return module
+  const { fixable, ...meta } = module.meta
+  return {
+    create: module.create as Rule.RuleModule['create'],
+    meta: { ...meta, fixable: fixable ?? undefined }
+  }
 }
 
 /**
